@@ -343,8 +343,6 @@ def main():
 
     print("Filtering matrix by offered courses...")
     filtered = filter_matrix(offered, matrix)
-    print("\n===== MATRIX =====\n")
-    print(json.dumps(matrix_to_pretty_json_obj(matrix), indent=2, ensure_ascii=False))
     pruned = _prune_empty(filtered)
     if pruned:
         print("\n===== FILTERED RESULTS =====\n")

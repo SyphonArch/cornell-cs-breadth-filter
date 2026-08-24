@@ -2,7 +2,7 @@
 
 Filters a dated local cache of the Cornell CS PhD breadth matrix against a Cornell Classes roster URL. `--update-matrix` refreshes the cache, while `--url` filters it. Normal filtering runs never open Confluence.
 
-- Primary usage: provide a roster `--url` to get the breadth options that are actually offered this term. The full cached matrix is printed first for context.
+- Primary usage: provide a roster `--url` to print the breadth options that are actually offered this term. Read `matrix-cache.json` directly when you need the full matrix.
 - `--update-matrix` and `--url ROSTER_URL` are mutually exclusive. With neither, the script prints its help and exits.
 
 > This targets the Cornell CS Field PhD Breadth Matrix on Confluence.
@@ -40,19 +40,6 @@ Pass that URL directly to `--url` so the script receives only the relevant roste
 ### Example output structure (truncated)
 
 ```
-===== MATRIX =====
-{
-  "Algorithms/ Theory": {
-    "Theoretical": [
-      "58XX{5820, 5830, 5850}",
-      "68XX{6828}"
-    ],
-    "Systems": [],
-    "Applied": []
-  },
-  "AI": { ... }
-}
-
 ===== FILTERED RESULTS =====
 {
   "AI": {
