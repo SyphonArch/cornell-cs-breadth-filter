@@ -1,11 +1,11 @@
 # cornell-cs-breadth-filter
 
-Filters the Cornell CS PhD breadth matrix against the Cornell Classes roster. If you omit `--url`, it prints the full matrix as a quick sanity check of the parser.
+Filters a dated local cache of the Cornell CS PhD breadth matrix against a Cornell Classes roster URL. `--update-matrix` refreshes the cache, while `--url` filters it. Normal filtering runs never open Confluence.
 
-- Primary usage: provide a roster `--url` to get the breadth options that are actually offered this term (results are printed). The full matrix is also printed first for context.
-- Sanity check: run without `--url` to print only the full matrix.
+- Primary usage: provide a roster `--url` to get the breadth options that are actually offered this term. The full cached matrix is printed first for context.
+- `--update-matrix` and `--url ROSTER_URL` are mutually exclusive. With neither, the script prints its help and exits.
 
-> This targets the Cornell CS PhD breadth matrix on the Academic Planning page.
+> This targets the Cornell CS Field PhD Breadth Matrix on Confluence.
 
 ## Requirements
 
@@ -14,6 +14,7 @@ Filters the Cornell CS PhD breadth matrix against the Cornell Classes roster. If
   - `lxml`
   - `bs4`
   - `requests`
+  - `selenium`
 
 ## Setup & run
 
@@ -22,11 +23,12 @@ Install dependencies and run the script. Examples:
 ```bash
 pip install -r requirements.txt
 
+# Open Chrome, complete Cornell login, and replace the dated local cache:
+python run.py --update-matrix
+
 # Filter against a Cornell roster (primary):
 python run.py --url "https://classes.cornell.edu/search/roster/SP26?q=&subjects%5B%5D=CS&days-type=any&location%5B%5D=NYCTECH&distrReqs-type=any&explStudies-type=any&pi="
 
-# Sanity-check the parser (no filtering):
-python run.py
 ```
 
 ### Recommended roster URL filtering
@@ -62,4 +64,6 @@ Pass that URL directly to `--url` so the script receives only the relevant roste
 
 ## How it works
 
-Fetches the matrix table from Cornell's Academic Planning page, detects the columns (Theoretical, Systems, Applied), and parses cells into course codes or family patterns (e.g., `58XX{...}`). When `--url` is provided the script fetches offered CS codes from the roster and filters the matrix, pruning empty sections.
+`python run.py --update-matrix` opens the Confluence page in a Selenium-controlled Chrome window. After you complete Cornell login and confirm that the matrix is visible, pressing Enter parses the table and atomically replaces `matrix-cache.json`. The cache records both the source URL and an ISO 8601 UTC `updated_at` timestamp. A failed login or parse leaves the prior cache unchanged.
+
+Normal runs never contact Confluence: they read the dated local cache, detect the columns (Theoretical, Systems, Applied), fetch offered CS codes from `--url`, and filter the matrix. If no valid cache exists, the script tells you to run `python run.py --update-matrix`. A cache older than 90 days is still used, but produces a warning on stderr with its timestamp and the refresh command.

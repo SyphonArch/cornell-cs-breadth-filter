@@ -3,6 +3,10 @@ __pycache__/
 *.py[codz]
 *$py.class
 
+# Local breadth-matrix cache
+matrix-cache.json
+matrix-cache.json.tmp
+
 # C extensions
 *.so
 
